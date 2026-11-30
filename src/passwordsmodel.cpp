@@ -19,6 +19,7 @@
 
 #include "passwordsmodel.h"
 #include "passwordprovider.h"
+#include "settings.h"
 #include "gpg.h"
 
 #include <QDir>
@@ -26,8 +27,6 @@
 #include <QPointer>
 #include <QTemporaryFile>
 #include <QFile>
-
-#define PASSWORD_STORE_DIR "PASSWORD_STORE_DIR"
 
 class PasswordsModel::Node
 {
@@ -96,11 +95,7 @@ PasswordsModel::PasswordsModel(QObject *parent)
     : QAbstractItemModel(parent)
     , mWatcher(this)
 {
-    if (qEnvironmentVariableIsSet(PASSWORD_STORE_DIR)) {
-        mPassStore = QDir(QString::fromUtf8(qgetenv(PASSWORD_STORE_DIR)));
-    } else {
-        mPassStore = QDir(QStringLiteral("%1/.password-store").arg(QDir::homePath()));
-    }
+    mPassStore = QDir(Settings::self()->passwordStorePath());
 
     // FIXME: Try to figure out what has actually changed and update the model
     // accordingly instead of reseting it

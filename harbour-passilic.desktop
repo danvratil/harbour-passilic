@@ -6,3 +6,8 @@ Exec=harbour-passilic
 Name=Passilic
 
 Name[cs]=Passilic
+
+[X-Sailjail]
+OrganizationName=cz.dvratil
+ApplicationName=harbour-passilic
+Permissions=GnuPG

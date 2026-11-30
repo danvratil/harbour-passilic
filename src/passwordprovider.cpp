@@ -30,9 +30,6 @@ namespace {
 
 static const auto PasswordTimeoutUpdateInterval = 100;
 
-
-#define PASSWORD_STORE_DIR "PASSWORD_STORE_DIR"
-
 }
 
 PasswordProvider::PasswordProvider(const QString &path, QObject *parent)
@@ -138,9 +135,8 @@ void PasswordProvider::cancel()
 
 void PasswordProvider::setPassphrase(const QString &passphrase)
 {
-    const QString root =  qEnvironmentVariableIsSet(PASSWORD_STORE_DIR)
-            ? QString::fromUtf8(qgetenv(PASSWORD_STORE_DIR))
-            : QStringLiteral("%1/.password-store").arg(QDir::homePath());
+    const QString root = Settings::self()->passwordStorePath();
+
     QFile gpgIdFile(root + QStringLiteral("/.gpg-id"));
     if (!gpgIdFile.exists()) {
         qWarning() << "Missing .gpg-id file (" << gpgIdFile.fileName() << ")";

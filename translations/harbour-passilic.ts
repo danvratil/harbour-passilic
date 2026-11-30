@@ -116,10 +116,6 @@
         <source>Passilic</source>
         <translation type="unfinished"></translation>
     </message>
-    <message>
-        <source>Daniel Vrátil</source>
-        <translation type="unfinished"></translation>
-    </message>
 </context>
 <context>
     <name>SettingsPage</name>
