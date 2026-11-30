@@ -39,9 +39,9 @@ int main(int argc, char *argv[])
 {
     QScopedPointer<QGuiApplication> app(SailfishApp::application(argc, argv));
     app->setApplicationDisplayName(QObject::tr("Passilic"));
-    app->setApplicationName(QStringLiteral("passilic"));
+    app->setApplicationName(QStringLiteral("harbour-passilic"));
     app->setApplicationVersion(QStringLiteral(PASSILIC_VERSION));
-    app->setOrganizationName(QObject::tr("Daniel Vrátil"));
+    app->setOrganizationName(QStringLiteral("cz.dvratil"));
 
     QScopedPointer<QQuickView> view(SailfishApp::createView());
     const auto settingsGuard = scopeGuard([]() {

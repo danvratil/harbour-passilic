@@ -19,6 +19,10 @@
 
 #include <QStandardPaths>
 #include <QDir>
+#include <QFile>
+#include <QDebug>
+
+#define PASSWORD_STORE_DIR "PASSWORD_STORE_DIR"
 
 std::unique_ptr<Settings> Settings::kInstance = {};
 
@@ -61,6 +65,29 @@ void Settings::destroy()
 void Settings::save()
 {
     mSettings->sync();
+}
+
+QString Settings::passwordStorePath() const
+{
+    QString root;
+    if (qEnvironmentVariableIsSet(PASSWORD_STORE_DIR)) {
+        root = QString::fromUtf8(qgetenv(PASSWORD_STORE_DIR));
+    } else {
+        // Sailjail prohibits access of `~/.password-store`. Only use as fallback,
+        // if we are on an old system that doesn't use the sandbox.
+
+        // If legacy path exists, use legacy path
+        const QString legacy_path = QStringLiteral("%1/.password-store").arg(QDir::homePath());
+        if (QFile(legacy_path).exists()) {
+            root = legacy_path;
+        } else {
+            // Otherwise, use XDG-paths
+            const QString xdg_path = QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation);
+            root = QStringLiteral("%1/password-store").arg(xdg_path);
+        }
+    }
+
+    return root;
 }
 
 #define IMPLEMENT_OPTION(type, lc, uc, name, defValue) \

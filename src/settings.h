@@ -38,6 +38,7 @@ public:
     static void destroy();
 
     Q_INVOKABLE void save();
+    Q_INVOKABLE QString passwordStorePath() const;
 
     DECLARE_OPTION(int, expirationTimeout, ExpirationTimeout)
 
