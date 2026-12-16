@@ -31,7 +31,7 @@ GpgExecutable findGpgExecutable()
     process.start(gpgExe, {QStringLiteral("--version")}, QIODevice::ReadOnly);
     process.waitForFinished();
     const auto line = process.readLine();
-    static const QRegularExpression rex(QStringLiteral("([0-9]+).([0-9]+).([0-9]+)"));
+    static const QRegularExpression rex(QStringLiteral("GnuPG\\)\\s+([0-9]+)\\.([0-9]+)\\.([0-9]+)"));
     const auto match = rex.match(QString::fromUtf8(line));
 
     return {gpgExe, match.captured(1).toInt(), match.captured(2).toInt()};
@@ -228,7 +228,8 @@ void Gpg::DecryptTask::run()
         QStringLiteral("--passphrase-fd=0")
     };
 
-    if (gpg.minor_version >= 1) {
+    if (gpg.major_version > 2 ||
+        (gpg.major_version == 2 && gpg.minor_version >= 1)) {
         arguments << QStringLiteral("--pinentry-mode=loopback");
     }
 
